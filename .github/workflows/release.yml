@@ -1,0 +1,115 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  binaries:
+    name: Binaries (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            target: linux-x86_64
+            exe: ""
+          - os: windows-latest
+            target: windows-x86_64
+            exe: ".exe"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev,binaries]"
+
+      - name: Check tag matches package version
+        run: |
+          version=$(python -c "import d2pfx; print(d2pfx.__version__)")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match d2pfx.__version__ ($version)"
+            exit 1
+          fi
+
+      - name: Test
+        run: pytest -q
+
+      - name: Build lastmatch-build
+        run: >
+          pyinstaller --noconfirm --clean --onefile
+          --name lastmatch-build
+          --collect-data d2pfx
+          packaging/entry_build.py
+
+      - name: Build lastmatch-np (Linux)
+        if: runner.os == 'Linux'
+        run: >
+          pyinstaller --noconfirm --clean --onefile
+          --name lastmatch-np
+          packaging/entry_np.py
+
+      - name: Build lastmatch-np (Windows tray app)
+        if: runner.os == 'Windows'
+        run: >
+          pyinstaller --noconfirm --clean --onefile --noconsole
+          --name lastmatch-np
+          --collect-all winsdk
+          --collect-all pystray
+          packaging/entry_np.py
+
+      - name: Smoke test
+        run: |
+          ./dist/lastmatch-build${{ matrix.exe }} --help
+
+      - name: Package
+        run: |
+          name="LastMatch-$GITHUB_REF_NAME-${{ matrix.target }}"
+          mkdir -p "pkg/$name"
+          cp dist/lastmatch-build${{ matrix.exe }} dist/lastmatch-np${{ matrix.exe }} "pkg/$name/"
+          cp README.md LICENSE examples/lastmatch_np.json "pkg/$name/"
+          cd pkg
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            python -m zipfile -c "$name.zip" "$name"
+            archive="$name.zip"
+          else
+            tar -czf "$name.tar.gz" "$name"
+            archive="$name.tar.gz"
+          fi
+          sha256sum "$archive" > "$archive.sha256"
+          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            pkg/${{ env.ARCHIVE }}
+            pkg/${{ env.ARCHIVE }}.sha256
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: binaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true

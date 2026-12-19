@@ -1,0 +1,14 @@
+<!-- xml reconstructed by Source 2 Viewer 1.0.4.4 - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/dotastyles.vcss_c" />
+		<include src="s2r://panorama/styles/dashboard_background_last_match.vcss_c" />
+	</styles>
+	<DOTADashboardBackgroundLastMatch>
+		<DOTAScenePanel id="BackgroundScene" />
+		<Panel id="BackgroundImage" />
+		<MoviePanel id="MovieBackground" src="s2r://dota2pornfx/d2pfx_bg.webm" repeat="true" autoplay="onload" />
+		<DOTAScenePanel id="BackgroundMap" hittest="false" camera="shot_cameraA" map="backgrounds/dashboard_parallax_test" light="bp_light" renderdeferred="true" deferredalpha="false" particleonly="false" live-mode="high_end_only" />
+		<Panel id="BackgroundScene" />
+	</DOTADashboardBackgroundLastMatch>
+</root>

@@ -1,0 +1,227 @@
+#MovieBackground
+{
+	width: 100%;
+	height: 100%;
+	max-width: 2060px;
+	horizontal-align: center;
+	blur: gaussian( 5 );
+}
+
+.OnHomePage #MovieBackground
+{
+	blur: gaussian( 0 );
+}
+
+#BackgroundScene
+{
+	visibility: collapse;
+	opacity-brush: gradient( radial, 50% 50%, 0% 0%, 32% 60%, from( #ffffffff ), color-stop( 0.6, #ffffffff ), to( #ffffff00 ) );
+}
+
+.OnHomePage #BackgroundScene.D2PHeroVisible
+{
+	visibility: visible;
+}
+
+#D2PCard
+{
+	width: 440px;
+	height: 306px;
+	horizontal-align: right;
+	vertical-align: top;
+	margin-top: 100px;
+	margin-right: 40px;
+	overflow: clip clip;
+	border: 1px solid #ffffff22;
+	border-radius: 6px;
+	visibility: collapse;
+}
+
+.OnHomePage #D2PCard
+{
+	visibility: visible;
+}
+
+.DataMissing #D2PCard
+{
+	visibility: collapse;
+}
+
+#D2PCardBlur
+{
+	width: 1920px;
+	height: 1080px;
+	horizontal-align: right;
+	vertical-align: top;
+	transform: translate3d( 40px, -100px, 0px );
+	blur: gaussian( 8 );
+}
+
+#D2PCard #DetailsContainer
+{
+	width: 100%;
+	height: 100%;
+	margin: 0px;
+	padding: 15px;
+	flow-children: down;
+	background-color: #000000a8;
+}
+
+#D2PCard .LastMatchTitle
+{
+	height: 18px;
+	horizontal-align: left;
+	color: #9aa4ae;
+	letter-spacing: 2px;
+}
+
+#D2PCard .HeroName
+{
+	width: 100%;
+	height: 40px;
+	horizontal-align: left;
+	text-align: left;
+	font-size: 32px;
+	text-overflow: shrink;
+}
+
+#D2PCard .MatchInfo
+{
+	height: 22px;
+	horizontal-align: left;
+}
+
+#D2PCard .MatchOutcome,#D2PCard .KDALabel,#D2PCard .KDA
+{
+	vertical-align: center;
+}
+
+#D2PCard #Items
+{
+	width: 100%;
+	height: 46px;
+	margin: 10px 0px 0px 0px;
+	brightness: 1;
+}
+
+#D2PCard .ItemImage
+{
+	width: 63px;
+	height: 46px;
+	margin-right: 6px;
+	border: 1px solid #ffffff22;
+	border-radius: 4px;
+}
+
+#D2PCard #Item5
+{
+	margin-right: 0px;
+}
+
+#D2PButtons
+{
+	width: 100%;
+	height: 36px;
+	margin-top: 10px;
+	flow-children: right;
+}
+
+#D2PCard #D2PHeroButton,#D2PCard #ViewDetailsButton
+{
+	width: 201px;
+	height: 36px;
+	margin: 0px;
+	padding: 0px;
+	border: 1px solid #ffffff22;
+	border-radius: 4px;
+	background-color: #00000055;
+}
+
+#D2PCard #ViewDetailsButton
+{
+	margin-left: 6px;
+}
+
+#D2PCard #D2PHeroButton:hover,#D2PCard #ViewDetailsButton:hover
+{
+	border: 1px solid #ffffff90;
+	background-color: #00000090;
+}
+
+#D2PCard #D2PHeroButton Label,#D2PCard #ViewDetailsButton Label
+{
+	width: 100%;
+	horizontal-align: center;
+	vertical-align: center;
+	text-align: center;
+	font-size: 12px;
+	color: #ffffff;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	text-overflow: shrink;
+}
+
+#D2PStats
+{
+	width: 100%;
+	height: 65px;
+	margin-top: 12px;
+	padding-top: 10px;
+	flow-children: right;
+	border-top: 1px solid #ffffff22;
+}
+
+.D2PStat
+{
+	width: 136px;
+	flow-children: down;
+}
+
+.D2PStatName
+{
+	horizontal-align: center;
+	font-size: 12px;
+	color: #9aa4ae;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.D2PStatValue
+{
+	horizontal-align: center;
+	font-size: 30px;
+	font-weight: bold;
+	color: white;
+	text-shadow: 0px 2px 4px 2.0 #000000;
+}
+
+#D2PCard.D2PNPActive
+{
+	height: 390px;
+}
+
+#D2PNP
+{
+	width: 100%;
+	height: 0px;
+	margin-top: 0px;
+	overflow: clip clip;
+}
+
+.D2PNPActive #D2PNP
+{
+	height: 72px;
+	margin-top: 12px;
+}
+
+.D2PNPImage
+{
+	width: 408px;
+	height: 72px;
+	opacity: 0.01;
+}
+
+.D2PNPImage.D2PFront
+{
+	opacity: 1;
+}
