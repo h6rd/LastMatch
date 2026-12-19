@@ -10,6 +10,8 @@ An animated Dota 2 main-menu wallpaper with a frosted info card on top of it:
 - a **now playing** plate with cover art, title and artist, fed by whatever plays on your PC;
 - a button to show or hide the last-match hero (the 3D scene is what causes lag for some people).
 
+https://github.com/user-attachments/assets/8e92971d-a4a8-493b-999d-a08720410af2
+
 
 LastMatch ships two tools:
 
